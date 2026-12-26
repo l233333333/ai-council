@@ -4,6 +4,37 @@
 > 把"多 LLM 互评"机制用于**代码审查**——用一组互不干预的 AI 组成委员会，
 > 交叉验证代码是否真正源自开源社区（而非手搓），防止后期难以维护。
 
+## 快速上手（三步）
+
+```bash
+# ① 克隆并安装 Python 工具链（uv 会自动建 .venv，含 semgrep/lizard/guarddog/scancode）
+git clone https://github.com/l233333333/ai-council.git
+cd ai-council
+uv sync
+
+# ② 安装 JS 工具（jscpd），并补两个独立二进制（见下）
+cd tools-node && npm install && cd ..
+
+# ③ 配置 API key
+cp .env.example .env   # 然后编辑 .env 填入各厂商 key
+```
+
+两个独立二进制（Windows，不进 pip/npm，需手动放进 `tools/`）：
+
+| 工具 | 下载地址 | 放置 |
+|-|-|-|
+| osv-scanner | https://github.com/google/osv-scanner/releases | `tools/osv-scanner.exe` |
+| OpenSSF scorecard | https://github.com/ossf/scorecard/releases | `tools/scorecard.exe` |
+
+验证（30 秒，全绿即就绪）：
+
+```bash
+uv run python -m backend.cli balance      # 能查到各家余额 = key 配好了
+uv run python -m backend.evidence.cli .   # 免费工具自检，8 个工具应有结果
+```
+
+接入 Trae / IDE：`.trae/mcp.json` 里 `command` 是 uv 的绝对路径（按生成机器写的），换机器时改成你机器上 `uv.exe` 的实际路径（`where uv` 可查），重启 IDE 后即可用自然语言说「审 backend」。
+
 ## 为什么
 
 手搓代码的隐患：没有上游、没有 CVE 通报、没有 Dependabot，出了问题搜不到解决方案。
