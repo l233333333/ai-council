@@ -1,21 +1,17 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# Keys and secrets
+# 密钥与本地数据
 .env
-
-# Data files
 data/
 
-# Frontend
+# 工具二进制与 node 工具
+tools/*.exe
+tools-node/node_modules/
+tools-node/package-lock.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 前端
 frontend/node_modules/
 frontend/dist/
-frontend/.vite/

@@ -10,4 +10,20 @@ dependencies = [
     "python-dotenv>=1.0.0",
     "httpx>=0.27.0",
     "pydantic>=2.9.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "fastmcp>=3.4.0",
+]
+
+# 国内 PyPI 镜像（清华 TUNA），解决大包装下载过慢
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "guarddog>=2.10,<3",
+    "lizard>=1.26.2",
+    "scancode-toolkit>=33.0.0",
+    "semgrep>=1.190.0",
 ]

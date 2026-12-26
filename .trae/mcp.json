@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ai-council": {
+      "command": "C:\\Users\\25923\\AppData\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\uv\\uv.exe",
+      "args": [
+        "run",
+        "--directory",
+        "${workspaceFolder}",
+        "python",
+        "-m",
+        "backend.mcp_server"
+      ],
+      "env": {}
+    }
+  }
+}

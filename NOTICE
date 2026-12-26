@@ -1,0 +1,23 @@
+出处声明 / Provenance Notice
+============================
+
+本项目衍生自：
+
+    karpathy/llm-council
+    https://github.com/karpathy/llm-council
+
+重要事实（2026-12-26 核实）：
+
+* 上游仓库【没有】附带 LICENSE 文件，即未授予正式的开源许可证。
+* 上游 README 中作者明确表示：
+  "It's nice and useful ... I'm not going to support it in any way,
+   it's provided here as is for other people's inspiration ...
+   ask your LLM to change it in whatever way you like."
+  （原样提供、供他人参考、可随意修改——非正式的授权意向。）
+
+因此：
+
+* 本项目保留对上游的出处声明，不主张对上游代码的版权。
+* 本项目的 MIT LICENSE 仅覆盖我们的自我扩展部分
+  （审查编排、证据适配层、MCP 服务、文档等）。
+* 若上游日后补充正式许可证，以上游许可证为准。

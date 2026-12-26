@@ -1,0 +1,86 @@
+# AI Council 配置：委员会成员、角色、阈值全在这里改，不用动代码
+# 文档见 README
+#
+# 双档位设计（成本纪律，2026-12-26 起）：
+#   daily    日常自查——全 Flash 经济档，一次审计约 0.05 元
+#   delivery 交付终审——全 Pro 旗舰档，一次审计约 1.8 元
+# 用法：uv run python -m backend.cli audit --profile delivery <目标>
+# MCP：council_audit(target, profile="delivery")
+
+default_profile: daily
+
+profiles:
+  daily:
+    chairman: deepseek
+    members:
+      - id: deepseek
+        provider: deepseek      # https://api.deepseek.com/v1
+        model: deepseek-flash
+        roles: [provenance, selection]   # 来源审查 + 选型意义
+      - id: glm
+        provider: dashscope     # 经百炼代理的智谱 GLM（需在百炼控制台开通该模型）
+        model: ZHIPU/GLM-5.3-Flash
+        roles: [repo_health, risk]       # 仓库健康度 + 综合风险
+      - id: qwen
+        provider: dashscope     # https://dashscope.aliyuncs.com/compatible-mode/v1
+        model: qwen-flash
+        roles: [security, quality]       # 安全漏洞 + 代码质量
+  delivery:
+    chairman: deepseek
+    members:
+      - id: deepseek
+        provider: deepseek
+        model: deepseek-v4-pro
+        roles: [provenance, selection]
+      - id: kimi
+        provider: moonshot      # https://api.moonshot.cn/v1
+        model: kimi-k3          # 推理模型，不接受 temperature（providers.py 已适配）
+        roles: [repo_health, risk]
+      - id: qwen
+        provider: dashscope
+        model: qwen-plus
+        roles: [security, quality]
+
+# 六大审查维度：每个维度由哪些工具出硬证据
+dimensions:
+  provenance:                 # 代码来源（手搓 vs 社区）
+    tools: [scancode, github_search, ast_grep]
+  repo_health:                # 仓库健康度（防空壳）
+    tools: [scorecard, repo_signals]
+  security:                   # 安全漏洞
+    tools: [osv_scanner, semgrep, trivy]
+  quality:                    # 代码质量
+    tools: [lizard, jscpd, semgrep]
+  selection:                  # 选型意义（交叉验证）
+    tools: [repo_signals]     # 数据对比 + 委员会交叉验证
+  risk:                       # 综合风险（license / 供应链 / 烂尾）
+    tools: [scancode, guarddog, scorecard]
+
+# 空壳仓库判定信号（硬指标，阶段 0 自动查）
+hollow_repo_signals:
+  min_code_ratio: 0.15        # 代码字节数占比低于 15% 亮红灯
+  require_tests: true         # 无 tests 目录扣分
+  require_ci: true            # 无 CI 配置扣分
+  ml_requires_weights: true   # ML 项目无权重/数据链接亮红灯
+  star_spike_days: 30         # star 短期暴涨判定窗口
+
+thresholds:
+  verdict_confidence: 0.66    # 委员会多数决阈值（3 家中 2 家一致）
+  disagreement_flag: true     # 结论不一致时在报告中显著标出
+
+tools:
+  scancode: { cmd: scancode }
+  semgrep: { cmd: semgrep }
+  lizard: { cmd: lizard }
+  guarddog: { cmd: guarddog }
+  osv_scanner: { cmd: tools/osv-scanner.exe }
+  scorecard: { cmd: tools/scorecard.exe }
+  jscpd: { cmd: node, args: [tools-node/node_modules/jscpd/run-jscpd.js] }
+
+cache:
+  enabled: true
+  key_by: commit_hash         # 同一 commit 不重复扫描
+  dir: data/cache
+
+reports:
+  dir: data/reports           # 每次评审的完整留档：结论 + 证据包 + 对话记录

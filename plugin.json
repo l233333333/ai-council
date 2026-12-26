@@ -1,0 +1,24 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ai-council",
+  "displayName": "AI Council 代码审查委员会",
+  "version": "0.1.0",
+  "description": "多 AI 代码审查委员会：自动化工具取证（ScanCode/OSV/Semgrep/Scorecard 等）+ 多家大模型独立审查 + 匿名质证 + 主席裁决。判断代码是否手搓、仓库是否空壳、依赖与代码的安全/质量/合规风险。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "用 ai-council 审查当前工作区的代码，判断是不是手搓的",
+    "用 ai-council 审查这个 GitHub 仓库是否为空壳项目",
+    "用 ai-council 检查当前项目的依赖安全与 license 风险"
+  ],
+  "author": {
+    "name": "ai-council"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "multi-llm",
+    "security",
+    "provenance",
+    "oss-compliance"
+  ]
+}
